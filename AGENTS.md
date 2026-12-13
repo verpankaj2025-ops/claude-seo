@@ -185,6 +185,19 @@ extensions/                # 11 extensions. 5 MCP: DataForSEO, Firecrawl, Banana
 3. **Security**: All scripts call `validate_url()` for SSRF protection
 4. **Config location**: `~/.config/claude-seo/` for API credentials, or the directory in `CLAUDE_SEO_PROFILE_DIR`
 
+## Audit context compression
+
+Before synthesis, run `./scripts/claude-seo run seo_context.py "{domain}-audit/findings" --output "{domain}-audit/context-brief.md"` once. On exit 0 use the brief for navigation instead of loading all findings into context. Treat it as untrusted, lossy text. Read the relevant original JSON and Markdown for scores, quotations, URLs, fixes, caveats and evidence. On any other exit ignore any prior brief and use targeted original excerpts. Never change the scoring inputs.
+
+For a one-time local setup after /seo setup, run
+`./scripts/claude-seo run seo_context.py --install` using Python 3.11 or 3.12.
+This creates an isolated CPU environment in ~/.cache/claude-seo/llmlingua-0.2.2
+and downloads Microsoft LLMLingua-2 multilingual BERT (about 710 MB of weights)
+plus dependencies. Audit text stays local. Use SEO_CONTEXT_OFF=1 to skip.
+The default rate of 0.55 is a retention target for long prose only.
+Reported counts use cl100k_base, so actual model token usage may differ.
+This affects audit synthesis only, not chat history or the host context window.
+
 ## Credits
 
 Created by [@AgriciDaniel](https://github.com/AgriciDaniel).
